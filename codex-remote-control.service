@@ -1,0 +1,18 @@
+[Unit]
+Description=Codex Remote Control (codex-wsl-rc)
+Documentation=https://github.com/luyh7/codex-wsl-rc
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/scripts/codex-remote-control.sh
+Restart=on-failure
+RestartSec=5
+StartLimitBurst=10
+StartLimitIntervalSec=60
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
